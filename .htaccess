@@ -1,0 +1,21 @@
+Options -Indexes
+
+# Protect sensitive directories
+<FilesMatch "\.(php)$">
+    <If "-d '%{REQUEST_FILENAME}'">
+        Deny from all
+    </If>
+</FilesMatch>
+
+# Block direct access to includes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^uploads/.*\.php$ - [F,L]
+</IfModule>
+
+# Friendly URLs (optional)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+</IfModule>
