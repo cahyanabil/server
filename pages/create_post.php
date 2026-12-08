@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $ext      = pathinfo($file['name'], PATHINFO_EXTENSION);
             $filename = uniqid('post_', true) . '.' . strtolower($ext);
-            $dest     = __DIR__ . '/../uploads/posts/' . $filename;
+            $dest     = __DIR__ . '/..uploads/posts/' . $filename;
 
             if (move_uploaded_file($file['tmp_name'], $dest)) {
                 $uid  = (int) $_SESSION['user_id'];
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bind_param('iss', $uid, $filename, $caption);
 
                 if ($stmt->execute()) {
-                    header('Location: /index.php');
+                    header('Location: ' . appUrl('index.php'));
                     exit;
                 } else {
                     $error = 'Gagal menyimpan postingan.';

@@ -7,7 +7,7 @@ $post_id = (int) ($_GET['id'] ?? 0);
 $uid     = (int) $_SESSION['user_id'];
 
 if (!$post_id) {
-    header('Location: /index.php');
+    header('Location: ' . appUrl('index.php'));
     exit;
 }
 
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $ins = $conn->prepare('INSERT INTO comments (user_id, post_id, comment) VALUES (?, ?, ?)');
         $ins->bind_param('iis', $uid, $post_id, $comment);
         $ins->execute();
-        header("Location: /pages/post_detail.php?id=$post_id");
+        header('Location: ' . appUrl('pages/post_detail.php?id=' . $post_id));
         exit;
     }
 }
@@ -56,7 +56,7 @@ $comments = $conn->query("
     <div class="modal" style="position:static;max-width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius);">
         <!-- Image -->
         <div class="modal-image" style="flex:1;min-height:400px;">
-            <img src="/uploads/posts/<?= htmlspecialchars($post['image']) ?>"
+            <img src="uploads/posts/<?= htmlspecialchars($post['image']) ?>"
                  alt="post"
                  style="width:100%;height:100%;object-fit:contain;background:#000;">
         </div>
@@ -65,10 +65,10 @@ $comments = $conn->query("
         <div class="modal-side">
             <!-- Post owner -->
             <div class="post-header" style="border-bottom:1px solid var(--border);">
-                <a href="/pages/profile.php?user=<?= urlencode($post['username']) ?>">
-                    <img src="/uploads/avatars/<?= htmlspecialchars($post['avatar']) ?>" alt="avatar">
+                <a href="pages/profile.php?user=<?= urlencode($post['username']) ?>">
+                    <img src="uploads/avatars/<?= htmlspecialchars($post['avatar']) ?>" alt="avatar">
                 </a>
-                <a href="/pages/profile.php?user=<?= urlencode($post['username']) ?>" class="username">
+                <a href="pages/profile.php?user=<?= urlencode($post['username']) ?>" class="username">
                     <?= htmlspecialchars($post['username']) ?>
                 </a>
             </div>
@@ -85,7 +85,7 @@ $comments = $conn->query("
             <div style="flex:1;overflow-y:auto;padding:12px 16px;">
                 <?php foreach ($comments as $c): ?>
                 <div class="comment-item" style="margin-bottom:12px;">
-                    <img src="/uploads/avatars/<?= htmlspecialchars($c['avatar']) ?>"
+                    <img src="uploads/avatars/<?= htmlspecialchars($c['avatar']) ?>"
                          alt="avatar"
                          style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:8px;">
                     <span class="username"><?= htmlspecialchars($c['username']) ?></span>

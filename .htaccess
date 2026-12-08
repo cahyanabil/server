@@ -1,21 +1,14 @@
 Options -Indexes
+DirectoryIndex index.php
 
-# Protect sensitive directories
-<FilesMatch "\.(php)$">
-    <If "-d '%{REQUEST_FILENAME}'">
-        Deny from all
-    </If>
+# Block private application code and uploaded executable files.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes(?:/|$) - [F,END,NC]
+    RewriteRule ^uploads/.*\.(?:php[0-9]?|phtml|phar)$ - [F,END,NC]
+</IfModule>
+
+# Deny direct access to database dumps and environment/config files.
+<FilesMatch "^(?:database\.sql|\.env|\.htaccess)$">
+    Require all denied
 </FilesMatch>
-
-# Block direct access to includes
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteRule ^includes/ - [F,L]
-    RewriteRule ^uploads/.*\.php$ - [F,L]
-</IfModule>
-
-# Friendly URLs (optional)
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteBase /
-</IfModule>

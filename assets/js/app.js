@@ -10,7 +10,7 @@ document.addEventListener('click', function (e) {
     const postId   = btn.dataset.postId;
     const countEl  = document.querySelector(`.like-count[data-post-id="${postId}"]`);
 
-    fetch('/pages/like.php', {
+    fetch('pages/like.php', {
         method : 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body   : `post_id=${postId}`
@@ -42,7 +42,7 @@ document.addEventListener('submit', function (e) {
     const comment = input.value.trim();
     if (!comment) return;
 
-    fetch('/pages/comment.php', {
+    fetch('pages/comment.php', {
         method : 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body   : `post_id=${postId}&comment=${encodeURIComponent(comment)}`
@@ -100,7 +100,7 @@ document.addEventListener('click', function (e) {
 
     const userId = btn.dataset.userId;
 
-    fetch('/pages/follow.php', {
+    fetch('pages/follow.php', {
         method : 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body   : `user_id=${userId}`

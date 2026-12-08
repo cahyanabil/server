@@ -50,7 +50,7 @@ $suggestions = $conn->query($sugg_sql)->fetch_all(MYSQLI_ASSOC);
                 <i class="fa fa-camera"></i>
                 <h3>Belum ada postingan</h3>
                 <p>Ikuti pengguna lain atau buat postingan pertamamu.</p>
-                <a href="/pages/create_post.php" class="btn-primary" style="display:inline-block;margin-top:14px;padding:10px 24px;border-radius:8px;">
+                <a href="pages/create_post.php" class="btn-primary" style="display:inline-block;margin-top:14px;padding:10px 24px;border-radius:8px;">
                     Buat Postingan
                 </a>
             </div>
@@ -72,11 +72,11 @@ $suggestions = $conn->query($sugg_sql)->fetch_all(MYSQLI_ASSOC);
             <article class="card" id="post-<?= $post['post_id'] ?>">
                 <!-- Header -->
                 <div class="post-header">
-                    <a href="/pages/profile.php?user=<?= urlencode($post['username']) ?>">
-                        <img src="/uploads/avatars/<?= htmlspecialchars($post['avatar']) ?>"
+                    <a href="pages/profile.php?user=<?= urlencode($post['username']) ?>">
+                        <img src="uploads/avatars/<?= htmlspecialchars($post['avatar']) ?>"
                              alt="<?= htmlspecialchars($post['username']) ?>">
                     </a>
-                    <a href="/pages/profile.php?user=<?= urlencode($post['username']) ?>" class="username">
+                    <a href="pages/profile.php?user=<?= urlencode($post['username']) ?>" class="username">
                         <?= htmlspecialchars($post['username']) ?>
                     </a>
                     <span class="post-time"><?= date('d M Y', strtotime($post['created_at'])) ?></span>
@@ -84,7 +84,7 @@ $suggestions = $conn->query($sugg_sql)->fetch_all(MYSQLI_ASSOC);
 
                 <!-- Image -->
                 <div class="post-image">
-                    <img src="/uploads/posts/<?= htmlspecialchars($post['image']) ?>"
+                    <img src="uploads/posts/<?= htmlspecialchars($post['image']) ?>"
                          alt="post" loading="lazy">
                 </div>
 
@@ -116,7 +116,7 @@ $suggestions = $conn->query($sugg_sql)->fetch_all(MYSQLI_ASSOC);
 
                 <!-- Comments preview -->
                 <?php if ($post['comment_count'] > 2): ?>
-                <a href="/pages/post_detail.php?id=<?= $post['post_id'] ?>" class="view-all-comments">
+                <a href="pages/post_detail.php?id=<?= $post['post_id'] ?>" class="view-all-comments">
                     Lihat semua <?= $post['comment_count'] ?> komentar
                 </a>
                 <?php endif; ?>
@@ -149,7 +149,7 @@ $suggestions = $conn->query($sugg_sql)->fetch_all(MYSQLI_ASSOC);
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="sidebar-user">
-            <img src="/uploads/avatars/<?= htmlspecialchars($currentUser['avatar']) ?>" alt="avatar">
+            <img src="uploads/avatars/<?= htmlspecialchars($currentUser['avatar']) ?>" alt="avatar">
             <div class="info">
                 <strong><?= htmlspecialchars($currentUser['username']) ?></strong>
                 <span><?= htmlspecialchars($currentUser['full_name']) ?></span>
@@ -160,11 +160,11 @@ $suggestions = $conn->query($sugg_sql)->fetch_all(MYSQLI_ASSOC);
         <div class="sidebar-title">Saran untuk kamu</div>
         <?php foreach ($suggestions as $s): ?>
         <div class="suggest-item">
-            <a href="/pages/profile.php?user=<?= urlencode($s['username']) ?>">
-                <img src="/uploads/avatars/<?= htmlspecialchars($s['avatar']) ?>" alt="avatar">
+            <a href="pages/profile.php?user=<?= urlencode($s['username']) ?>">
+                <img src="uploads/avatars/<?= htmlspecialchars($s['avatar']) ?>" alt="avatar">
             </a>
             <div class="info">
-                <a href="/pages/profile.php?user=<?= urlencode($s['username']) ?>">
+                <a href="pages/profile.php?user=<?= urlencode($s['username']) ?>">
                     <strong><?= htmlspecialchars($s['username']) ?></strong>
                 </a>
                 <span><?= htmlspecialchars($s['full_name']) ?></span>

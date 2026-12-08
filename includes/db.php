@@ -1,8 +1,21 @@
 <?php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'instagram_clone');
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
+define('DB_NAME', getenv('DB_NAME') ?: 'instagram_clone');
+
+// Resolve the application root whether it is deployed at / or in /server/.
+$scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+$scriptDirectory = preg_replace('~/pages$~', '', $scriptDirectory);
+$appBasePath = rtrim($scriptDirectory, '/');
+if (!defined('APP_BASE_PATH')) {
+    define('APP_BASE_PATH', $appBasePath);
+}
+
+function appUrl(string $path = ''): string
+{
+    return APP_BASE_PATH . '/' . ltrim($path, '/');
+}
 
 $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 

@@ -3,7 +3,7 @@ session_start();
 require_once 'includes/db.php';
 
 if (isset($_SESSION['user_id'])) {
-    header('Location: /index.php');
+    header('Location: ' . appUrl('index.php'));
     exit;
 }
 
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ins->bind_param('ssss', $email, $full_name, $username, $hashed);
 
             if ($ins->execute()) {
-                $success = 'Akun berhasil dibuat! <a href="/login.php">Masuk sekarang</a>.';
+                $success = 'Akun berhasil dibuat! <a href="login.php">Masuk sekarang</a>.';
             } else {
                 $error = 'Terjadi kesalahan. Coba lagi.';
             }
@@ -57,8 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="<?= htmlspecialchars(appUrl(''), ENT_QUOTES, 'UTF-8') ?>">
     <title>Daftar · Instagramku</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
@@ -104,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
 
         <div class="auth-footer">
-            Sudah punya akun? <a href="/login.php">Masuk</a>
+            Sudah punya akun? <a href="login.php">Masuk</a>
         </div>
     </div>
 </div>

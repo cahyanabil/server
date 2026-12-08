@@ -6,7 +6,7 @@ $username = trim($_GET['user'] ?? '');
 $uid      = (int) $_SESSION['user_id'];
 
 if (!$username) {
-    header('Location: /index.php');
+    header('Location: ' . appUrl('index.php'));
     exit;
 }
 
@@ -46,14 +46,14 @@ $posts = $conn->query("
 <!-- Profile Header -->
 <div class="profile-header">
     <div class="profile-avatar-wrap">
-        <img src="/uploads/avatars/<?= htmlspecialchars($profile['avatar']) ?>"
+        <img src="uploads/avatars/<?= htmlspecialchars($profile['avatar']) ?>"
              alt="avatar" class="profile-avatar">
     </div>
     <div class="profile-info">
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
             <h2><?= htmlspecialchars($profile['username']) ?></h2>
             <?php if ($is_own_profile): ?>
-                <a href="/pages/edit_profile.php" class="btn-outline">Edit Profil</a>
+                <a href="pages/edit_profile.php" class="btn-outline">Edit Profil</a>
             <?php else: ?>
                 <button class="btn-follow<?= $is_following ? ' following' : '' ?> btn-outline"
                         data-user-id="<?= $pid ?>">
@@ -93,8 +93,8 @@ $posts = $conn->query("
 <?php else: ?>
 <div class="profile-grid">
     <?php foreach ($posts as $p): ?>
-    <a href="/pages/post_detail.php?id=<?= $p['id'] ?>" class="profile-grid-item">
-        <img src="/uploads/posts/<?= htmlspecialchars($p['image']) ?>" alt="post" loading="lazy">
+    <a href="pages/post_detail.php?id=<?= $p['id'] ?>" class="profile-grid-item">
+        <img src="uploads/posts/<?= htmlspecialchars($p['image']) ?>" alt="post" loading="lazy">
         <div class="profile-grid-overlay">
             <span><i class="fa fa-heart"></i> <?= $p['likes'] ?></span>
             <span><i class="fa fa-comment"></i> <?= $p['comments'] ?></span>

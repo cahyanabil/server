@@ -4,7 +4,7 @@ require_once 'includes/db.php';
 
 // Redirect if already logged in
 if (isset($_SESSION['user_id'])) {
-    header('Location: /index.php');
+    header('Location: ' . appUrl('index.php'));
     exit;
 }
 
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($row = $result->fetch_assoc()) {
             if (password_verify($password, $row['password'])) {
                 $_SESSION['user_id'] = $row['id'];
-                header('Location: /index.php');
+                header('Location: ' . appUrl('index.php'));
                 exit;
             } else {
                 $error = 'Password salah.';
@@ -44,8 +44,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="<?= htmlspecialchars(appUrl(''), ENT_QUOTES, 'UTF-8') ?>">
     <title>Login · Instagramku</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
@@ -73,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
 
         <div class="auth-footer">
-            Belum punya akun? <a href="/register.php">Daftar</a>
+            Belum punya akun? <a href="register.php">Daftar</a>
         </div>
     </div>
 </div>

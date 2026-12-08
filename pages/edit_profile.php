@@ -31,12 +31,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $ext    = pathinfo($file['name'], PATHINFO_EXTENSION);
                 $newAvt = 'avatar_' . $uid . '_' . time() . '.' . strtolower($ext);
-                $dest   = __DIR__ . '/../uploads/avatars/' . $newAvt;
+                $dest   = __DIR__ . '/..uploads/avatars/' . $newAvt;
 
                 if (move_uploaded_file($file['tmp_name'], $dest)) {
                     // Delete old avatar (unless default)
                     if ($user['avatar'] !== 'default.png') {
-                        $old = __DIR__ . '/../uploads/avatars/' . $user['avatar'];
+                        $old = __DIR__ . '/..uploads/avatars/' . $user['avatar'];
                         if (file_exists($old)) unlink($old);
                     }
                     $avatar = $newAvt;
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <form method="POST" enctype="multipart/form-data">
         <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
-            <img src="/uploads/avatars/<?= htmlspecialchars($user['avatar']) ?>"
+            <img src="uploads/avatars/<?= htmlspecialchars($user['avatar']) ?>"
                  alt="avatar"
                  id="avatarPreview"
                  style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--border);">

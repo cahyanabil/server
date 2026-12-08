@@ -14,7 +14,8 @@ CREATE TABLE users (
     full_name   VARCHAR(100) NOT NULL,
     bio         TEXT,
     avatar      VARCHAR(255) DEFAULT 'default.png',
-    created_at  DATETIME DEFAULT CURRENT_TIMESTAMP
+    created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_users_created_at (created_at)
 ) ENGINE=InnoDB;
 
 -- Posts table
@@ -24,6 +25,7 @@ CREATE TABLE posts (
     image       VARCHAR(255) NOT NULL,
     caption     TEXT,
     created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_posts_user_created (user_id, created_at),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
@@ -34,6 +36,7 @@ CREATE TABLE likes (
     post_id     INT NOT NULL,
     created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY unique_like (user_id, post_id),
+    KEY idx_likes_post (post_id),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
@@ -45,6 +48,7 @@ CREATE TABLE comments (
     post_id     INT NOT NULL,
     comment     TEXT NOT NULL,
     created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_comments_post_created (post_id, created_at),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
@@ -56,6 +60,7 @@ CREATE TABLE follows (
     following_id    INT NOT NULL,
     created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY unique_follow (follower_id, following_id),
+    KEY idx_follows_following (following_id, follower_id),
     FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (following_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
