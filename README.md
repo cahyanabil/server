@@ -50,35 +50,44 @@ clone instagram/
 ## Cara Install
 
 ### Kebutuhan
-- PHP >= 7.4
-- MySQL / MariaDB
-- Web server (XAMPP / Laragon / Wamp)
+- PHP >= 7.4 dengan ekstensi `mysqli`
+- MySQL atau MariaDB
+- Apache dengan `mod_rewrite` dan `AllowOverride All` (atau server lokal setara)
 
 ### Langkah
 
-1. **Copy folder** ini ke `htdocs` (XAMPP) atau `www` (Laragon).
-
-2. **Import database**  
-   Buka phpMyAdmin → New Database → Import file `database.sql`.
-
-3. **Konfigurasi DB**  
-   Edit `includes/db.php`:
-   ```php
-   define('DB_HOST', 'localhost');
-   define('DB_USER', 'root');       // sesuaikan
-   define('DB_PASS', '');           // sesuaikan
-   define('DB_NAME', 'instagram_clone');
+1. **Pasang paket server** pada Ubuntu (contoh):
+   ```bash
+   sudo apt update
+   sudo apt install apache2 php libapache2-mod-php php-mysqli mariadb-server
+   sudo a2enmod rewrite
+   sudo systemctl restart apache2
    ```
 
-4. **Buat default avatar**  
-   Kunjungi: `http://localhost/clone%20instagram/setup_default_avatar.php`  
-   Lalu hapus file tersebut.
+2. **Deploy aplikasi** ke document root Apache, misalnya `/var/www/html/instagramku`, lalu pastikan konfigurasi virtual host mengizinkan `.htaccess` (`AllowOverride All`).
 
-5. **Pastikan folder writable**  
-   `uploads/posts/` dan `uploads/avatars/` harus bisa ditulis PHP.
+3. **Buat database dan akun aplikasi** di MariaDB/MySQL. Gunakan akun khusus aplikasi, bukan `root`:
+   ```sql
+   CREATE DATABASE instagram_clone CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'instagram_app'@'localhost' IDENTIFIED BY 'GANTI_DENGAN_PASSWORD_KUAT';
+   GRANT ALL PRIVILEGES ON instagram_clone.* TO 'instagram_app'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
+   Import skema sebagai administrator database dengan `sudo mysql < database.sql` (atau melalui phpMyAdmin).
 
-6. **Buka browser**  
-   `http://localhost/clone%20instagram/`
+4. **Atur environment database** untuk proses Apache. Tambahkan ke konfigurasi VirtualHost (contoh `/etc/apache2/sites-available/000-default.conf`):
+   ```apache
+   SetEnv DB_HOST localhost
+   SetEnv DB_PORT 3306
+   SetEnv DB_NAME instagram_clone
+   SetEnv DB_USER instagram_app
+   SetEnv DB_PASS GANTI_DENGAN_PASSWORD_KUAT
+   ```
+   Sesuaikan `DB_HOST` dengan host database guru. `localhost` hanya benar jika MariaDB/MySQL berjalan pada mesin yang sama. Untuk database di mesin lain, server database harus menerima koneksi jaringan dan mengizinkan akun dari host aplikasi. Simpan password hanya di konfigurasi server dengan izin akses terbatas; jangan commit rahasia ke repositori. Setelah mengubah VirtualHost, jalankan `sudo systemctl reload apache2`.
+
+5. **Pastikan folder upload tersedia dan writable** oleh user Apache (`www-data`): `uploads/posts/` dan `uploads/avatars/`.
+
+6. **Buka aplikasi** melalui alamat situs atau IP server Apache.
 
 ## Catatan Keamanan
 
